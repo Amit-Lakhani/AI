@@ -1,0 +1,283 @@
+<!-- Ad Copy Generator Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Ad Copy Generator</h2>
+                <p class="text-xs text-gray-600">Create high-converting ad copy for various platforms that drives clicks
+                    and conversions.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="adForm">
+                <!-- Product/Service -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="product" id="product" placeholder="🎯 Product or service name"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Platform -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <select name="platform" id="platform"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select advertising platform</option>
+                            <option value="facebook">Facebook Ads</option>
+                            <option value="google">Google Ads</option>
+                            <option value="instagram">Instagram Ads</option>
+                            <option value="linkedin">LinkedIn Ads</option>
+                            <option value="twitter">Twitter Ads</option>
+                            <option value="youtube">YouTube Ads</option>
+                            <option value="tiktok">TikTok Ads</option>
+                            <option value="email">Email Marketing</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <input type="text" name="audience" id="audience"
+                            placeholder="👥 Target audience (age, interests, demographics)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Goal/Objective -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1">
+                        <select name="goal" id="goal"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select campaign goal</option>
+                            <option value="sales">Drive Sales/Purchases</option>
+                            <option value="leads">Generate Leads</option>
+                            <option value="traffic">Increase Website Traffic</option>
+                            <option value="awareness">Brand Awareness</option>
+                            <option value="engagement">Boost Engagement</option>
+                            <option value="app-installs">App Downloads</option>
+                            <option value="newsletter">Newsletter Signups</option>
+                            <option value="event">Event Registration</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Key Benefits -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">5</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="benefits" id="benefits"
+                            class="w-full h-full min-h-[100px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💎 Key benefits, unique selling points, or special offers"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Ad Copy Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Ad Copy</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Ad Copy</h2>
+                <p class="text-xs text-gray-600">High-converting ad variations optimized for your chosen platform and
+                    audience.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="Multiple ad copy variations with headlines and CTAs will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    if (!window.APICall) {
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        document.head.appendChild(script);
+    }
+</script>
+
+<script>
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            initializeTool();
+        } else {
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) return;
+
+        async function generateAdCopy(data, onSuccess, onError, onProgress = null) {
+            const { product, platform, audience, goal, benefits } = data;
+
+            let prompt = `Create high-converting ad copy for: "${product}".`;
+
+            if (platform) {
+                prompt += ` Platform: ${platform}.`;
+            }
+
+            if (audience) {
+                prompt += ` Target audience: ${audience}.`;
+            }
+
+            if (goal) {
+                prompt += ` Campaign goal: ${goal}.`;
+            }
+
+            if (benefits) {
+                prompt += ` Key benefits: ${benefits}.`;
+            }
+
+            prompt += `\n\nGenerate 4 different ad copy variations optimized for the platform:
+
+**Variation 1: Attention-Grabbing**
+- Bold headline that stops the scroll
+- Problem-focused approach
+- Strong emotional hook
+- Clear value proposition
+
+**Variation 2: Benefit-Driven**
+- Lead with main benefit
+- Feature multiple advantages
+- Social proof elements
+- Compelling offer
+
+**Variation 3: Urgency/Scarcity**
+- Time-sensitive elements
+- Limited availability
+- FOMO (Fear of Missing Out)
+- Action-oriented language
+
+**Variation 4: Question/Curiosity**
+- Engaging question opening
+- Curiosity gap creation
+- Problem identification
+- Solution reveal
+
+For each variation include:
+- Headline (attention-grabbing)
+- Body copy (persuasive content)
+- Call-to-action (action-oriented)
+- Character count for platform limits
+
+Focus on:
+- Platform-specific best practices
+- Target audience language
+- Conversion optimization
+- A/B testing elements
+- Compliance with platform policies
+
+Make copy scannable with emojis and formatting where appropriate.`;
+
+            if (window.APICall?.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            resultTextarea.value = '';
+
+            if (!window.APICall?.isAPIKeyConfigured()) {
+                resultTextarea.value = '🎉 DEMO MODE: Sample Ad Copy:\n\n**Variation 1: Attention-Grabbing**\n📢 HEADLINE: "Stop Wasting Money on [Problem]!"\n\n💡 BODY: Tired of [common pain point]? [Product] eliminates [problem] in just [time frame]. Join [number] satisfied customers who\'ve already made the switch.\n\n🎯 CTA: "Get Your [Product] Now - 50% Off Today!"\n\n**Variation 2: Benefit-Driven**\n🏆 HEADLINE: "Get [Main Benefit] in [Time Frame]"\n\n✅ BODY: \n• [Benefit 1] - Save [time/money]\n• [Benefit 2] - Achieve [result]\n• [Benefit 3] - Experience [outcome]\n\n"This changed everything for me!" - [Customer Name]\n\n💼 CTA: "Start Your Transformation Today"\n\n**Variation 3: Urgency/Scarcity**\n⏰ HEADLINE: "Only 48 Hours Left - Don\'t Miss Out!"\n\n🔥 BODY: Limited time offer ends soon! [Product] is helping thousands achieve [benefit]. Only [number] spots remaining at this special price.\n\n⚡ CTA: "Claim Your Spot Before It\'s Gone!"\n\n**Variation 4: Question/Curiosity**\n🤔 HEADLINE: "What if [Desired Outcome] Was Possible?"\n\n🎯 BODY: Thousands discovered the secret to [benefit]. This simple [product type] is changing how people [achieve goal]. Ready to see what you\'ve been missing?\n\n🚀 CTA: "Discover the Secret - Free Trial"\n\nTo get custom ad copy:\n1. Configure your OpenAI API key\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                product: document.getElementById('product').value.trim(),
+                platform: document.getElementById('platform').value,
+                audience: document.getElementById('audience').value.trim(),
+                goal: document.getElementById('goal').value,
+                benefits: document.getElementById('benefits').value.trim()
+            };
+
+            if (!data.product) {
+                resultTextarea.value = '❌ Error: Please enter a product or service name.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Creating high-converting ad copy...';
+
+            try {
+                await generateAdCopy(data,
+                    function (content) {
+                        resultTextarea.value = content;
+                        setLoadingState(false);
+                    },
+                    function (error) {
+                        resultTextarea.value = `❌ Error: ${error}`;
+                        setLoadingState(false);
+                    }
+                );
+            } catch (error) {
+                resultTextarea.value = `❌ Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim() || content.includes('❌ Error')) return;
+
+            navigator.clipboard.writeText(content).then(() => {
+                const original = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                setTimeout(() => copyBtn.textContent = original, 2000);
+            });
+        });
+
+        function setLoadingState(loading) {
+            createBtn.disabled = loading;
+            if (loading) {
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

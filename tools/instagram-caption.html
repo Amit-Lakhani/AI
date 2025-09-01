@@ -1,0 +1,227 @@
+<!-- Instagram Caption Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Instagram Caption Generator</h2>
+                <p class="text-xs text-gray-600">Create engaging Instagram captions that drive likes, comments, and
+                    engagement.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="captionForm">
+                <!-- Post Topic/Theme -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="topic" id="topic" placeholder="📸 Post topic or main theme"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Caption Style -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <select name="style" id="style"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select caption style</option>
+                            <option value="motivational">Motivational/Inspirational</option>
+                            <option value="funny">Funny/Humorous</option>
+                            <option value="educational">Educational/Tips</option>
+                            <option value="personal">Personal/Story</option>
+                            <option value="promotional">Promotional</option>
+                            <option value="question">Question/Engagement</option>
+                            <option value="lifestyle">Lifestyle</option>
+                            <option value="behind-scenes">Behind the Scenes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <input type="text" name="audience" id="audience"
+                            placeholder="👥 Target audience (e.g., fitness enthusiasts, entrepreneurs)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Key Message -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="message" id="message"
+                            class="w-full h-full min-h-[120px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💬 Key message or story you want to convey"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Caption Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Caption</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Captions</h2>
+                <p class="text-xs text-gray-600">Engaging Instagram captions with hashtags and call-to-actions.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="Multiple caption variations with hashtags will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    if (!window.APICall) {
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        document.head.appendChild(script);
+    }
+</script>
+
+<script>
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            initializeTool();
+        } else {
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) return;
+
+        async function generateInstagramCaption(data, onSuccess, onError, onProgress = null) {
+            const { topic, style, audience, message } = data;
+
+            let prompt = `Create engaging Instagram captions for: "${topic}".`;
+
+            if (style) {
+                prompt += ` Style: ${style}.`;
+            }
+
+            if (audience) {
+                prompt += ` Target audience: ${audience}.`;
+            }
+
+            if (message) {
+                prompt += ` Key message: ${message}.`;
+            }
+
+            prompt += `\n\nGenerate 3-4 caption variations with:
+- Hook that grabs attention in first line
+- Engaging storytelling or value
+- Call-to-action for engagement
+- Relevant hashtags (15-20 mix of popular and niche)
+- Emojis for visual appeal
+- Different lengths (short, medium, long)
+
+Format each caption clearly with hashtags at the end.`;
+
+            if (window.APICall?.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            resultTextarea.value = '';
+
+            if (!window.APICall?.isAPIKeyConfigured()) {
+                resultTextarea.value = '🎉 DEMO MODE: Sample Instagram Captions:\n\n**Caption 1 (Short & Punchy):**\n✨ Monday motivation hits different when you have a plan! 💪\n\nWhat\'s one goal you\'re crushing this week? Drop it below! 👇\n\n#MondayMotivation #Goals #Mindset #Success #Motivation #Inspiration #GoodVibes #PositiveEnergy #Focus #Achievement #Progress #Determination #Hustle #Growth #Monday\n\n**Caption 2 (Story-based):**\n📸 Real talk: Last week I was feeling completely overwhelmed...\n\nBut then I remembered something my mentor told me: "Progress over perfection." 🎯\n\nSometimes we get so caught up in doing everything perfectly that we forget to just START. \n\nWhat\'s one small step you can take today? 💫\n\n#RealTalk #Progress #Mindset #Growth #Inspiration #Journey #Motivation #LifeLessons #Personal Development #Entrepreneur #Success #Hustle #Grateful #Blessed\n\nTo get custom captions:\n1. Configure your OpenAI API key\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                topic: document.getElementById('topic').value.trim(),
+                style: document.getElementById('style').value,
+                audience: document.getElementById('audience').value.trim(),
+                message: document.getElementById('message').value.trim()
+            };
+
+            if (!data.topic) {
+                resultTextarea.value = '❌ Error: Please enter a post topic.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Creating engaging Instagram captions...';
+
+            try {
+                await generateInstagramCaption(data,
+                    function (content) {
+                        resultTextarea.value = content;
+                        setLoadingState(false);
+                    },
+                    function (error) {
+                        resultTextarea.value = `❌ Error: ${error}`;
+                        setLoadingState(false);
+                    }
+                );
+            } catch (error) {
+                resultTextarea.value = `❌ Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim() || content.includes('❌ Error')) return;
+
+            navigator.clipboard.writeText(content).then(() => {
+                const original = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                setTimeout(() => copyBtn.textContent = original, 2000);
+            });
+        });
+
+        function setLoadingState(loading) {
+            createBtn.disabled = loading;
+            if (loading) {
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

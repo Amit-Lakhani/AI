@@ -1,0 +1,268 @@
+<!-- Product Description Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Product Description Generator</h2>
+                <p class="text-xs text-gray-600">Create compelling product descriptions that convert browsers into
+                    buyers.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="productForm">
+                <!-- Product Name -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="productName" id="productName" placeholder="🏷️ Product name"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Product Category -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <select name="category" id="category"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select product category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing & Fashion</option>
+                            <option value="home">Home & Garden</option>
+                            <option value="beauty">Beauty & Personal Care</option>
+                            <option value="sports">Sports & Fitness</option>
+                            <option value="books">Books & Education</option>
+                            <option value="toys">Toys & Games</option>
+                            <option value="automotive">Automotive</option>
+                            <option value="health">Health & Wellness</option>
+                            <option value="jewelry">Jewelry & Accessories</option>
+                            <option value="food">Food & Beverages</option>
+                            <option value="software">Software & Digital</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <input type="text" name="audience" id="audience"
+                            placeholder="👥 Target customers (e.g., professionals, parents, gamers)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Key Features -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1">
+                        <input type="text" name="features" id="features" placeholder="⭐ Key features (comma-separated)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Unique Selling Points -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">5</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="usp" id="usp"
+                            class="w-full h-full min-h-[100px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💎 What makes this product unique? Benefits and value proposition"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Description Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Description</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Description</h2>
+                <p class="text-xs text-gray-600">Compelling product descriptions optimized for conversions and SEO.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="Conversion-focused product descriptions will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    if (!window.APICall) {
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        document.head.appendChild(script);
+    }
+</script>
+
+<script>
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            initializeTool();
+        } else {
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) return;
+
+        async function generateProductDescription(data, onSuccess, onError, onProgress = null) {
+            const { productName, category, audience, features, usp } = data;
+
+            let prompt = `Create a compelling product description for: "${productName}".`;
+
+            if (category) {
+                prompt += ` Category: ${category}.`;
+            }
+
+            if (audience) {
+                prompt += ` Target audience: ${audience}.`;
+            }
+
+            if (features) {
+                prompt += ` Key features: ${features}.`;
+            }
+
+            if (usp) {
+                prompt += ` Unique selling points: ${usp}.`;
+            }
+
+            prompt += `\n\nCreate multiple versions of product descriptions:
+
+**Version 1: Short & Punchy (2-3 sentences)**
+- Perfect for product listings
+- Focus on main benefit
+- Strong call-to-action
+
+**Version 2: Detailed Description (1-2 paragraphs)**
+- Comprehensive feature overview
+- Benefit-driven language
+- Address customer pain points
+- Include emotional triggers
+
+**Version 3: SEO-Optimized (with keywords)**
+- Natural keyword integration
+- Search-friendly language
+- Feature bullet points
+- Technical specifications if relevant
+
+**Version 4: Social Proof Version**
+- Include implied testimonials
+- Highlight popularity
+- Create urgency/scarcity
+
+For each version:
+- Lead with benefits, not just features
+- Use power words and emotional triggers
+- Address potential objections
+- Include clear value proposition
+- End with compelling call-to-action
+
+Focus on conversion optimization and persuasive copywriting principles.`;
+
+            if (window.APICall?.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            resultTextarea.value = '';
+
+            if (!window.APICall?.isAPIKeyConfigured()) {
+                resultTextarea.value = '🎉 DEMO MODE: Sample Product Descriptions:\n\n**Version 1: Short & Punchy**\nTransform your [category] experience with [Product Name] - the ultimate solution for [target audience]. Get professional results in minutes, not hours. Order now and discover why thousands trust our innovation!\n\n**Version 2: Detailed Description**\nIntroducing [Product Name], the game-changing [category] that [main benefit]. Designed specifically for [target audience], this premium [product type] features [key features] that deliver exceptional performance and reliability.\n\nWhether you\'re [use case 1] or [use case 2], [Product Name] adapts to your needs with [unique feature]. The [specific benefit] means you can [positive outcome] while [another benefit]. Plus, with our [guarantee/warranty], you can buy with complete confidence.\n\n**Version 3: SEO-Optimized**\n✅ [Feature 1] for enhanced [benefit]\n✅ [Feature 2] ensures [benefit] \n✅ [Feature 3] provides [benefit]\n✅ Perfect for [use cases]\n✅ Suitable for [audience types]\n\n**Version 4: Social Proof Version**\nJoin over [number] satisfied customers who have revolutionized their [category] with [Product Name]. This best-selling [product type] has earned [rating] stars and continues to be the #1 choice for [audience].\n\nTo get custom descriptions:\n1. Configure your OpenAI API key\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                productName: document.getElementById('productName').value.trim(),
+                category: document.getElementById('category').value,
+                audience: document.getElementById('audience').value.trim(),
+                features: document.getElementById('features').value.trim(),
+                usp: document.getElementById('usp').value.trim()
+            };
+
+            if (!data.productName) {
+                resultTextarea.value = '❌ Error: Please enter a product name.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Creating compelling product descriptions...';
+
+            try {
+                await generateProductDescription(data,
+                    function (content) {
+                        resultTextarea.value = content;
+                        setLoadingState(false);
+                    },
+                    function (error) {
+                        resultTextarea.value = `❌ Error: ${error}`;
+                        setLoadingState(false);
+                    }
+                );
+            } catch (error) {
+                resultTextarea.value = `❌ Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim() || content.includes('❌ Error')) return;
+
+            navigator.clipboard.writeText(content).then(() => {
+                const original = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                setTimeout(() => copyBtn.textContent = original, 2000);
+            });
+        });
+
+        function setLoadingState(loading) {
+            createBtn.disabled = loading;
+            if (loading) {
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

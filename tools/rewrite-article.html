@@ -1,0 +1,318 @@
+<!-- Rewrite Article Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Rewrite Article with Keywords</h2>
+                <p class="text-xs text-gray-600">A tool designed to rewrite your articles, ensuring they are 100% unique
+                    and SEO-optimized.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="rewriteForm">
+                <!-- Focus Keywords -->
+                <div class="space-y-2">
+                    <div class="flex items-center">
+                        <span class="text-sm mr-2 font-medium">1</span>
+                        <div class="flex-1">
+                            <input type="text" name="keyword1" id="keyword1" placeholder="🎯 Enter your Focus Keyword"
+                                class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-sm mr-2 font-medium">2</span>
+                        <div class="flex-1">
+                            <input type="text" name="keyword2" id="keyword2"
+                                placeholder="🔍 Enter your second Focus Keyword"
+                                class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Original Article -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="original-content" id="originalContent"
+                            class="w-full h-full min-h-[200px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="📝 Enter your Existing Article"></textarea>
+                    </div>
+                </div>
+
+                <!-- Create Content Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Create Content</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Processing...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Content</h2>
+                <p class="text-xs text-gray-600">Your rewritten article will appear here and can be edited.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="The rewritten content will appear here after you submit the form..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load API Call JavaScript -->
+<script>
+    // Try to load API Call module if not already loaded
+    if (!window.APICall) {
+        console.log('🔧 Loading APICall module...');
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        script.onload = function () {
+            console.log('✅ APICall module loaded successfully');
+        };
+        script.onerror = function () {
+            console.error('❌ Failed to load APICall module');
+        };
+        document.head.appendChild(script);
+    } else {
+        console.log('✅ APICall module already available');
+    }
+</script>
+
+<script>
+    console.log('🚀 Rewrite Article script starting...');
+    console.log('🔍 Initial window.APICall:', window.APICall);
+
+    // Wait for API module to load and DOM to be ready
+    function initializeWhenReady() {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeWhenReady);
+            return;
+        }
+
+        // Wait a bit more for API module to load
+        setTimeout(() => {
+            console.log('🟢 Initializing rewrite tool');
+            console.log('🔍 window.APICall after delay:', window.APICall);
+            initializeRewriteTool();
+        }, 500);
+    }
+
+    function initializeRewriteTool() {
+        console.log('🟢 DOM Content Loaded');
+        console.log('🔍 window.APICall after DOM load:', window.APICall);
+        const form = document.getElementById('rewriteForm');
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        console.log('🔍 Elements found:', {
+            form: !!form,
+            createBtn: !!createBtn,
+            btnText: !!btnText,
+            btnLoader: !!btnLoader,
+            resultTextarea: !!resultTextarea,
+            copyBtn: !!copyBtn
+        });
+
+        if (!createBtn) {
+            console.error('❌ Create button not found!');
+            return;
+        }
+
+        /**
+         * Specific function for rewriting articles
+         * @param {Object} data - Object containing keywords and original content
+         * @param {Function} onSuccess - Success callback
+         * @param {Function} onError - Error callback
+         * @param {Function} onProgress - Progress callback
+         */
+        async function rewriteArticle(data, onSuccess, onError, onProgress = null) {
+            const { keyword1, keyword2, originalContent } = data;
+
+            // Construct the prompt for article rewriting
+            let prompt = `Please rewrite the following article to make it 100% unique and SEO-optimized. `;
+
+            if (keyword1) {
+                prompt += `Focus on the primary keyword: "${keyword1}". `;
+            }
+
+            if (keyword2) {
+                prompt += `Also incorporate the secondary keyword: "${keyword2}". `;
+            }
+
+            prompt += `Make sure the rewritten article maintains the original meaning while being completely plagiarism-free and optimized for search engines.\n\nOriginal Article:\n${originalContent}\n\nRewritten Article:`;
+
+            // Call the main OpenAI API function
+            if (window.APICall && window.APICall.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded. Please check the apicall.js file.');
+            }
+        }
+
+        // Handle button click instead of form submission
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault(); // Extra safety
+            e.stopPropagation(); // Prevent event bubbling
+
+            console.log('🔘 Button clicked - starting process');
+            console.log('🔍 Current window.APICall:', window.APICall);
+            console.log('🔍 Document ready state:', document.readyState);
+            console.log('🔍 APICall type:', typeof window.APICall);
+
+            // Add alert for testing
+            //alert('Button clicked! Check console for debug info.');
+
+            // Clear any previous content in result area
+            resultTextarea.value = '';
+
+            // Check if API module is loaded
+            if (!window.APICall) {
+                console.error('❌ APICall module not found in window object');
+                resultTextarea.value = '❌ Error: API Call module not loaded. Please check the apicall.js file.';
+                return;
+            }
+
+            console.log('✅ APICall module loaded');
+
+            // Check if API key is configured
+            if (!window.APICall.isAPIKeyConfigured()) {
+                console.warn('⚠️ API key not configured - using demo mode');
+                // For demonstration purposes, show a mock response
+                resultTextarea.value = '🎉 DEMO MODE: This is a mock rewritten article.\n\nYour original content would be rewritten here with the focus keywords integrated naturally. The rewritten content would be 100% unique and SEO-optimized.\n\nTo use the real API:\n1. Get an OpenAI API key from https://platform.openai.com/\n2. Open apicall.js\n3. Replace the demo key with your real API key\n4. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            console.log('✅ API key is configured');
+
+            // Get form data manually
+            const data = {
+                keyword1: document.getElementById('keyword1').value.trim(),
+                keyword2: document.getElementById('keyword2').value.trim(),
+                originalContent: document.getElementById('originalContent').value.trim()
+            };
+
+            console.log('📝 Form data collected:', {
+                keyword1: data.keyword1 ? 'Present' : 'Empty',
+                keyword2: data.keyword2 ? 'Present' : 'Empty',
+                originalContent: data.originalContent ? `${data.originalContent.length} characters` : 'Empty'
+            });
+
+            // Validate required fields
+            if (!data.originalContent) {
+                console.warn('⚠️ Original content is empty');
+                resultTextarea.value = '❌ Error: Please enter the original article content.';
+                return;
+            }
+
+            // Show loading state
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Processing your request...';
+            console.log('🔄 Starting API call...');
+
+            try {
+                // Call the rewrite function
+                await rewriteArticle(
+                    data,
+                    // Success callback
+                    function (generatedContent) {
+                        console.log('✅ API call successful, content length:', generatedContent.length);
+                        resultTextarea.value = generatedContent;
+                        setLoadingState(false);
+                        // Focus on the result textarea
+                        resultTextarea.focus();
+                    },
+                    // Error callback
+                    function (errorMessage) {
+                        console.error('❌ API call failed:', errorMessage);
+                        resultTextarea.value = `❌ Error: ${errorMessage}\n\nPlease check:\n1. Your API key is correctly configured\n2. You have sufficient API credits\n3. Your internet connection is working\n4. The OpenAI service is available`;
+                        setLoadingState(false);
+                    },
+                    // Progress callback
+                    function (progressMessage) {
+                        console.log('🔄 Progress:', progressMessage);
+                        btnText.textContent = progressMessage;
+                        resultTextarea.value = `🔄 ${progressMessage}`;
+                    }
+                );
+            } catch (error) {
+                console.error('💥 Unexpected error:', error);
+                resultTextarea.value = `❌ Unexpected Error: ${error.message}\n\nPlease try again or contact support if the issue persists.`;
+                setLoadingState(false);
+            }
+        });
+
+        // Handle copy to clipboard
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim()) {
+                resultTextarea.value = '❌ No content to copy!';
+                return;
+            }
+
+            // Don't copy error messages
+            if (content.includes('❌ Error') || content.includes('🔄')) {
+                resultTextarea.value = '❌ Cannot copy error messages or loading states.';
+                return;
+            }
+
+            navigator.clipboard.writeText(content).then(function () {
+                // Show success feedback
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('bg-green-800');
+
+                setTimeout(function () {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('bg-green-800');
+                }, 2000);
+            }).catch(function (err) {
+                resultTextarea.value = `❌ Failed to copy to clipboard: ${err.message}`;
+            });
+        });
+
+        // Function to toggle loading state
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                createBtn.disabled = true;
+                createBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.remove('hover:bg-blue-700');
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                createBtn.disabled = false;
+                createBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.add('hover:bg-blue-700');
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                btnText.textContent = 'Create Content';
+            }
+        }
+    }
+
+    // Start initialization when ready
+    initializeWhenReady();
+</script>

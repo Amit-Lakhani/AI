@@ -1,0 +1,247 @@
+<!-- LinkedIn Post Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">LinkedIn Post Generator</h2>
+                <p class="text-xs text-gray-600">Generate professional LinkedIn posts that build your network and
+                    establish thought leadership.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="linkedinForm">
+                <!-- Post Topic -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="topic" id="topic" placeholder="💼 Post topic or main message"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Post Type -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <select name="postType" id="postType"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select post type</option>
+                            <option value="thought-leadership">Thought Leadership</option>
+                            <option value="personal-story">Personal Story</option>
+                            <option value="industry-insight">Industry Insight</option>
+                            <option value="tips-advice">Tips & Advice</option>
+                            <option value="company-update">Company Update</option>
+                            <option value="achievement">Achievement/Milestone</option>
+                            <option value="question-engagement">Question/Poll</option>
+                            <option value="motivational">Motivational</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Industry -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <input type="text" name="industry" id="industry" placeholder="🏢 Industry or professional field"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Key Message -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="message" id="message"
+                            class="w-full h-full min-h-[120px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💡 Key message, story, or insight you want to share"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Post Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Post</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated LinkedIn Posts</h2>
+                <p class="text-xs text-gray-600">Professional posts designed to maximize engagement and build your
+                    network.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="Professional LinkedIn posts with different styles and lengths will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    if (!window.APICall) {
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        document.head.appendChild(script);
+    }
+</script>
+
+<script>
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            initializeTool();
+        } else {
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) return;
+
+        async function generateLinkedInPost(data, onSuccess, onError, onProgress = null) {
+            const { topic, postType, industry, message } = data;
+
+            let prompt = `Create professional LinkedIn posts about: "${topic}".`;
+
+            if (postType) {
+                prompt += ` Post type: ${postType}.`;
+            }
+
+            if (industry) {
+                prompt += ` Industry: ${industry}.`;
+            }
+
+            if (message) {
+                prompt += ` Key message: ${message}.`;
+            }
+
+            prompt += `\n\nGenerate 3 different LinkedIn post variations:
+
+**Post 1: Hook-focused (Short & Engaging)**
+- Strong opening hook
+- Clear value proposition
+- Call-to-action for engagement
+- 2-3 sentences max
+
+**Post 2: Story-based (Medium length)**
+- Personal anecdote or case study
+- Professional insight
+- Relatable experience
+- Lesson learned or takeaway
+
+**Post 3: Value-driven (Longer format)**
+- Educational content
+- Multiple tips or insights
+- Bullet points or numbered list
+- Comprehensive value
+
+For each post:
+- Use professional yet conversational tone
+- Include relevant hashtags (3-5 max)
+- Add engaging questions to drive comments
+- Use strategic line breaks for readability
+- Include emojis sparingly for visual appeal
+- Focus on providing value to network
+
+Format each post clearly and indicate character counts.`;
+
+            if (window.APICall?.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            resultTextarea.value = '';
+
+            if (!window.APICall?.isAPIKeyConfigured()) {
+                resultTextarea.value = '🎉 DEMO MODE: Sample LinkedIn Posts:\n\n**Post 1: Hook-focused**\n🤔 Ever wonder why some professionals seem to effortlessly climb the career ladder?\n\nIt\'s not just talent. It\'s strategic networking and continuous learning.\n\nWhat\'s your best career growth tip? Share below! 👇\n\n#CareerGrowth #Networking #ProfessionalDevelopment\n\n**Post 2: Story-based**\n💡 Three years ago, I made a mistake that cost my company $10K.\n\nInstead of hiding it, I owned up immediately and presented a solution.\n\nMy manager\'s response? "That\'s exactly the kind of accountability we need more of."\n\nThat mistake became my biggest career accelerator. Sometimes our failures teach us more than our successes.\n\nWhat\'s a mistake that became a learning opportunity for you?\n\n#Leadership #Accountability #CareerLessons #Growth\n\n**Post 3: Value-driven**\n📊 5 LinkedIn habits that transformed my professional network:\n\n1️⃣ Comment meaningfully on 3 posts daily\n2️⃣ Share industry insights weekly\n3️⃣ Send personalized connection requests\n4️⃣ Celebrate others\' achievements\n5️⃣ Ask thoughtful questions\n\nResult: 300% increase in meaningful connections and 5 job opportunities in 6 months.\n\nWhich strategy will you try first?\n\n#LinkedInTips #Networking #ProfessionalGrowth #CareerSuccess\n\nTo get custom posts:\n1. Configure your OpenAI API key\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                topic: document.getElementById('topic').value.trim(),
+                postType: document.getElementById('postType').value,
+                industry: document.getElementById('industry').value.trim(),
+                message: document.getElementById('message').value.trim()
+            };
+
+            if (!data.topic) {
+                resultTextarea.value = '❌ Error: Please enter a post topic.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Creating professional LinkedIn posts...';
+
+            try {
+                await generateLinkedInPost(data,
+                    function (content) {
+                        resultTextarea.value = content;
+                        setLoadingState(false);
+                    },
+                    function (error) {
+                        resultTextarea.value = `❌ Error: ${error}`;
+                        setLoadingState(false);
+                    }
+                );
+            } catch (error) {
+                resultTextarea.value = `❌ Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim() || content.includes('❌ Error')) return;
+
+            navigator.clipboard.writeText(content).then(() => {
+                const original = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                setTimeout(() => copyBtn.textContent = original, 2000);
+            });
+        });
+
+        function setLoadingState(loading) {
+            createBtn.disabled = loading;
+            if (loading) {
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

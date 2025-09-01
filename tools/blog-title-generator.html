@@ -1,0 +1,308 @@
+<!-- Blog Title Generator Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Blog Title Generator</h2>
+                <p class="text-xs text-gray-600">Create engaging and SEO-optimized blog titles that capture attention
+                    and drive clicks.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="titleForm">
+                <!-- Blog Topic -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="topic" id="topic"
+                            placeholder="🎯 Enter your blog topic or main keyword"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <input type="text" name="audience" id="audience"
+                            placeholder="👥 Target audience (e.g., beginners, professionals)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Tone/Style -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <select name="tone" id="tone"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select tone/style</option>
+                            <option value="professional">Professional</option>
+                            <option value="casual">Casual & Friendly</option>
+                            <option value="listicle">Listicle (How-to, Tips)</option>
+                            <option value="question">Question-based</option>
+                            <option value="urgent">Urgent/Action-oriented</option>
+                            <option value="creative">Creative & Catchy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Context -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="context" id="context"
+                            class="w-full h-full min-h-[120px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💡 Additional context or specific angle you want to cover (optional)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Titles Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Titles</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Titles</h2>
+                <p class="text-xs text-gray-600">Your blog title suggestions will appear here. Choose the one that
+                    resonates best.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="Multiple engaging blog title suggestions will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load API Call JavaScript -->
+<script>
+    // Try to load API Call module if not already loaded
+    if (!window.APICall) {
+        console.log('🔧 Loading APICall module...');
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        script.onload = function () {
+            console.log('✅ APICall module loaded successfully');
+        };
+        script.onerror = function () {
+            console.error('❌ Failed to load APICall module');
+        };
+        document.head.appendChild(script);
+    } else {
+        console.log('✅ APICall module already available');
+    }
+</script>
+
+<script>
+    console.log('🚀 Blog Title Generator script starting...');
+    console.log('🔍 Initial window.APICall:', window.APICall);
+
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            console.log('🟢 APICall ready, initializing...');
+            initializeTool();
+        } else {
+            console.log('⏳ Waiting for APICall module...');
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        console.log('🟢 DOM Content Loaded');
+        console.log('🔍 window.APICall after DOM load:', window.APICall);
+
+        const form = document.getElementById('titleForm');
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        console.log('🔍 Elements found:', {
+            form: !!form,
+            createBtn: !!createBtn,
+            btnText: !!btnText,
+            btnLoader: !!btnLoader,
+            resultTextarea: !!resultTextarea,
+            copyBtn: !!copyBtn
+        });
+
+        if (!createBtn) {
+            console.error('❌ Create button not found!');
+            return;
+        }
+
+        /**
+         * Function for generating blog titles
+         */
+        async function generateBlogTitles(data, onSuccess, onError, onProgress = null) {
+            const { topic, audience, tone, context } = data;
+
+            let prompt = `Generate 10 engaging and SEO-optimized blog titles for the topic: "${topic}".`;
+
+            if (audience) {
+                prompt += ` Target audience: ${audience}.`;
+            }
+
+            if (tone) {
+                prompt += ` Style/Tone: ${tone}.`;
+            }
+
+            if (context) {
+                prompt += ` Additional context: ${context}.`;
+            }
+
+            prompt += `\n\nRequirements:
+- Make titles compelling and click-worthy
+- Include relevant keywords naturally
+- Vary the title formats (questions, how-tos, lists, etc.)
+- Keep titles between 50-60 characters for SEO
+- Make them emotionally engaging
+
+Please provide the titles in a numbered list format.`;
+
+            if (window.APICall && window.APICall.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded. Please check the apicall.js file.');
+            }
+        }
+
+        // Handle button click
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            console.log('🔘 Button clicked - starting process');
+            resultTextarea.value = '';
+
+            if (!window.APICall) {
+                console.error('❌ APICall module not found in window object');
+                resultTextarea.value = '❌ Error: API Call module not loaded. Please check the apicall.js file.';
+                return;
+            }
+
+            console.log('✅ APICall module loaded');
+
+            if (!window.APICall.isAPIKeyConfigured()) {
+                console.warn('⚠️ API key not configured - using demo mode');
+                resultTextarea.value = '🎉 DEMO MODE: Here are sample blog titles:\n\n1. "10 Proven Strategies to Master [Your Topic] in 2025"\n2. "The Ultimate Guide to [Your Topic]: Everything You Need to Know"\n3. "Why [Your Topic] is Crucial for Your Success (And How to Get Started)"\n4. "[Your Topic] Made Simple: A Step-by-Step Approach"\n5. "The Hidden Secrets of [Your Topic] That Experts Don\'t Want You to Know"\n\nTo get real AI-generated titles:\n1. Configure your OpenAI API key in apicall.js\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                topic: document.getElementById('topic').value.trim(),
+                audience: document.getElementById('audience').value.trim(),
+                tone: document.getElementById('tone').value,
+                context: document.getElementById('context').value.trim()
+            };
+
+            if (!data.topic) {
+                console.warn('⚠️ Topic is required');
+                resultTextarea.value = '❌ Error: Please enter a blog topic or main keyword.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Generating creative blog titles...';
+
+            try {
+                await generateBlogTitles(
+                    data,
+                    function (generatedContent) {
+                        console.log('✅ API call successful');
+                        resultTextarea.value = generatedContent;
+                        setLoadingState(false);
+                        resultTextarea.focus();
+                    },
+                    function (errorMessage) {
+                        console.error('❌ API call failed:', errorMessage);
+                        resultTextarea.value = `❌ Error: ${errorMessage}`;
+                        setLoadingState(false);
+                    },
+                    function (progressMessage) {
+                        console.log('🔄 Progress:', progressMessage);
+                        btnText.textContent = progressMessage;
+                        resultTextarea.value = `🔄 ${progressMessage}`;
+                    }
+                );
+            } catch (error) {
+                console.error('💥 Unexpected error:', error);
+                resultTextarea.value = `❌ Unexpected Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        // Handle copy to clipboard
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim()) {
+                resultTextarea.value = '❌ No content to copy!';
+                return;
+            }
+
+            if (content.includes('❌ Error') || content.includes('🔄')) {
+                resultTextarea.value = '❌ Cannot copy error messages or loading states.';
+                return;
+            }
+
+            navigator.clipboard.writeText(content).then(function () {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('bg-green-800');
+
+                setTimeout(function () {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('bg-green-800');
+                }, 2000);
+            }).catch(function (err) {
+                resultTextarea.value = `❌ Failed to copy to clipboard: ${err.message}`;
+            });
+        });
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                createBtn.disabled = true;
+                createBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.remove('hover:bg-blue-700');
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                createBtn.disabled = false;
+                createBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.add('hover:bg-blue-700');
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                btnText.textContent = 'Generate Titles';
+            }
+        }
+    }
+
+    // Start initialization when ready
+    initializeWhenReady();
+</script>

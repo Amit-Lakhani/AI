@@ -1,0 +1,301 @@
+<!-- Keyword & SEO Guide Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Keyword & SEO Guide</h2>
+                <p class="text-xs text-gray-600">Get comprehensive SEO optimization tips and keyword strategies for your
+                    content.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="seoForm">
+                <!-- Website/Page URL -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="url" id="url" placeholder="🌐 Website or page URL (optional)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Industry/Niche -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <input type="text" name="industry" id="industry"
+                            placeholder="🏢 Industry/Niche (e.g., fitness, technology, finance)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Primary Topic -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <input type="text" name="topic" id="topic" placeholder="🎯 Primary topic or main keyword"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Content Type -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1">
+                        <select name="contentType" id="contentType"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select content type</option>
+                            <option value="blog">Blog Post</option>
+                            <option value="product">Product Page</option>
+                            <option value="service">Service Page</option>
+                            <option value="homepage">Homepage</option>
+                            <option value="category">Category Page</option>
+                            <option value="video">Video Content</option>
+                            <option value="social">Social Media</option>
+                            <option value="email">Email Marketing</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">5</span>
+                    <div class="flex-1">
+                        <input type="text" name="audience" id="audience" placeholder="👥 Target audience description"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Specific Goals -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">6</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="goals" id="goals"
+                            class="w-full h-full min-h-[100px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="🎯 Specific SEO goals or questions (e.g., increase traffic, improve rankings, local SEO)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate SEO Guide Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate SEO Guide</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">SEO Strategy & Guide</h2>
+                <p class="text-xs text-gray-600">Comprehensive SEO recommendations and keyword strategies tailored to
+                    your needs.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="A comprehensive SEO guide with keyword suggestions and optimization tips will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load API Call JavaScript -->
+<script>
+    if (!window.APICall) {
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        document.head.appendChild(script);
+    }
+</script>
+
+<script>
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            initializeTool();
+        } else {
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) return;
+
+        async function generateSEOGuide(data, onSuccess, onError, onProgress = null) {
+            const { url, industry, topic, contentType, audience, goals } = data;
+
+            let prompt = `Create a comprehensive SEO guide and keyword strategy.`;
+
+            if (topic) {
+                prompt += ` Main topic/keyword: "${topic}".`;
+            }
+
+            if (industry) {
+                prompt += ` Industry: ${industry}.`;
+            }
+
+            if (contentType) {
+                prompt += ` Content type: ${contentType}.`;
+            }
+
+            if (audience) {
+                prompt += ` Target audience: ${audience}.`;
+            }
+
+            if (goals) {
+                prompt += ` Specific goals: ${goals}.`;
+            }
+
+            if (url) {
+                prompt += ` Website/Page: ${url}.`;
+            }
+
+            prompt += `\n\nPlease provide a detailed SEO guide including:
+
+**1. KEYWORD RESEARCH & STRATEGY**
+- Primary keyword suggestions
+- Long-tail keyword variations
+- LSI (Latent Semantic Indexing) keywords
+- Search intent analysis
+- Keyword difficulty assessment
+
+**2. ON-PAGE SEO OPTIMIZATION**
+- Title tag optimization
+- Meta description best practices
+- Header tag structure (H1, H2, H3)
+- Content optimization tips
+- Internal linking strategy
+- Image SEO (alt tags, file names)
+
+**3. CONTENT STRATEGY**
+- Content length recommendations
+- Keyword density guidelines
+- Content structure suggestions
+- User engagement factors
+
+**4. TECHNICAL SEO CHECKLIST**
+- Page speed optimization
+- Mobile responsiveness
+- URL structure
+- Schema markup suggestions
+- Core Web Vitals
+
+**5. OFF-PAGE SEO TACTICS**
+- Link building strategies
+- Local SEO (if applicable)
+- Social signals
+- Brand mention optimization
+
+**6. MONITORING & ANALYTICS**
+- Key metrics to track
+- Tools to use
+- Reporting suggestions
+
+**7. ACTION PLAN**
+- Priority tasks (1-4 weeks)
+- Medium-term goals (1-3 months)
+- Long-term strategy (3-12 months)
+
+Make recommendations specific to the industry and content type provided.`;
+
+            if (window.APICall?.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            resultTextarea.value = '';
+
+            if (!window.APICall?.isAPIKeyConfigured()) {
+                resultTextarea.value = '🎉 DEMO MODE: Sample SEO Guide:\n\n**1. KEYWORD RESEARCH & STRATEGY**\nPrimary Keywords:\n- [Your Topic] (High volume, medium competition)\n- [Topic] guide (Medium volume, low competition)\n- Best [topic] tips (Medium volume, low competition)\n\nLong-tail Keywords:\n- How to [topic] for beginners\n- [Topic] step by step guide\n- [Topic] best practices 2025\n\n**2. ON-PAGE SEO OPTIMIZATION**\n✅ Title Tag: Include primary keyword within first 60 characters\n✅ Meta Description: 150-160 chars with compelling CTA\n✅ H1: One per page, include primary keyword\n✅ H2-H6: Use for content structure, include variations\n\n**3. CONTENT STRATEGY**\n- Target 1,500-2,500 words for comprehensive coverage\n- Keyword density: 1-2% for primary keyword\n- Include related topics and LSI keywords naturally\n- Add internal links to relevant pages\n\n**4. ACTION PLAN**\nWeek 1-2:\n- Optimize existing content\n- Fix technical issues\n- Create content calendar\n\nMonth 1-3:\n- Publish 4-8 new optimized articles\n- Build quality backlinks\n- Monitor rankings\n\nTo get a custom SEO guide:\n1. Configure your OpenAI API key\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                url: document.getElementById('url').value.trim(),
+                industry: document.getElementById('industry').value.trim(),
+                topic: document.getElementById('topic').value.trim(),
+                contentType: document.getElementById('contentType').value,
+                audience: document.getElementById('audience').value.trim(),
+                goals: document.getElementById('goals').value.trim()
+            };
+
+            if (!data.topic && !data.industry) {
+                resultTextarea.value = '❌ Error: Please enter at least a topic or industry.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Generating comprehensive SEO strategy...';
+
+            try {
+                await generateSEOGuide(data,
+                    function (content) {
+                        resultTextarea.value = content;
+                        setLoadingState(false);
+                    },
+                    function (error) {
+                        resultTextarea.value = `❌ Error: ${error}`;
+                        setLoadingState(false);
+                    }
+                );
+            } catch (error) {
+                resultTextarea.value = `❌ Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim() || content.includes('❌ Error')) {
+                return;
+            }
+
+            navigator.clipboard.writeText(content).then(() => {
+                const original = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                setTimeout(() => copyBtn.textContent = original, 2000);
+            });
+        });
+
+        function setLoadingState(loading) {
+            createBtn.disabled = loading;
+            if (loading) {
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+    <div id="header-container"></div>
+
+    <div class="min-h-screen pt-16 pb-16"> <!-- Space for fixed header and footer -->
+        <div class="flex h-[calc(100vh-8rem)]"> <!-- Subtract header and footer height -->
+            <div id="sidebar-container" class="w-full md:w-1/5 md:min-w-[280px] bg-white shadow-lg overflow-y-auto">
+            </div>
+            <div id="main-container" class="flex-1 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="script.js"></script>
+    <script>
+        // Load components on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadComponent('header-container', 'header.html');
+            loadComponent('sidebar-container', 'side.html');
+            loadComponent('main-container', 'content.html');
+            loadComponent('footer-container', 'footer.html');
+        });
+    </script>
+</body>
+
+</html>

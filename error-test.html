@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Error Test - FormData Entries Issue</title>
+</head>
+
+<body>
+    <h1>Testing Original Error Scenario</h1>
+    <button id="triggerErrorBtn">Trigger Original Error (Fixed)</button>
+    <button id="testCorrectBtn">Test Correct Implementation</button>
+    <div id="result"></div>
+
+    <script src="apicall.js"></script>
+    <script>
+        function simulateOriginalError() {
+            // This would have caused the "formData.entries is not a function" error before our fix
+            const badData = { entries: "not a function" }; // Simulate what was happening
+
+            try {
+                // This would call the old API format with bad data
+                window.APICall.callOpenAI("test-tool", badData);
+            } catch (error) {
+                document.getElementById('result').innerHTML =
+                    `❌ Expected Error Caught: ${error.message}`;
+            }
+        }
+
+        function testCorrectImplementation() {
+            // This uses the new API format correctly
+            try {
+                window.APICall.callOpenAI(
+                    "Test prompt - this should work",
+                    function (response) {
+                        document.getElementById('result').innerHTML =
+                            `✅ Success: ${response ? 'Got response' : 'No response (demo mode)'}`;
+                    },
+                    function (error) {
+                        document.getElementById('result').innerHTML =
+                            `❌ Error: ${error}`;
+                    }
+                );
+            } catch (error) {
+                document.getElementById('result').innerHTML =
+                    `❌ Exception: ${error.message}`;
+            }
+        }
+
+        document.getElementById('triggerErrorBtn').addEventListener('click', simulateOriginalError);
+        document.getElementById('testCorrectBtn').addEventListener('click', testCorrectImplementation);
+    </script>
+</body>
+
+</html>

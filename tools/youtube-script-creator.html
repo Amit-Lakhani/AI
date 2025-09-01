@@ -1,0 +1,328 @@
+<!-- YouTube Script Creator Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">YouTube Script Creator</h2>
+                <p class="text-xs text-gray-600">Create engaging and well-structured video scripts that keep your
+                    audience hooked from start to finish.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="scriptForm">
+                <!-- Video Topic -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="topic" id="topic" placeholder="🎬 Enter your video topic or title"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Video Length -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <select name="duration" id="duration"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select video duration</option>
+                            <option value="short">Short (1-3 minutes)</option>
+                            <option value="medium">Medium (3-8 minutes)</option>
+                            <option value="long">Long (8-15 minutes)</option>
+                            <option value="extended">Extended (15+ minutes)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Video Style -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <select name="style" id="style"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select video style</option>
+                            <option value="educational">Educational/Tutorial</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="review">Product Review</option>
+                            <option value="vlog">Vlog/Personal</option>
+                            <option value="news">News/Commentary</option>
+                            <option value="listicle">Top 10/Listicle</option>
+                            <option value="howto">How-to Guide</option>
+                            <option value="storytelling">Storytelling</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1">
+                        <input type="text" name="audience" id="audience"
+                            placeholder="👥 Target audience (e.g., beginners, tech enthusiasts)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Key Points -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">5</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="keypoints" id="keypoints"
+                            class="w-full h-full min-h-[120px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💡 Key points to cover in the video (one per line or comma-separated)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Script Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Script</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Script</h2>
+                <p class="text-xs text-gray-600">Your video script with timing cues and engagement hooks will appear
+                    here.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="A complete video script with intro, main content, and outro will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load API Call JavaScript -->
+<script>
+    if (!window.APICall) {
+        console.log('🔧 Loading APICall module...');
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        script.onload = function () {
+            console.log('✅ APICall module loaded successfully');
+        };
+        script.onerror = function () {
+            console.error('❌ Failed to load APICall module');
+        };
+        document.head.appendChild(script);
+    } else {
+        console.log('✅ APICall module already available');
+    }
+</script>
+
+<script>
+    console.log('🚀 YouTube Script Creator script starting...');
+
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            console.log('🟢 APICall ready, initializing...');
+            initializeTool();
+        } else {
+            console.log('⏳ Waiting for APICall module...');
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const form = document.getElementById('scriptForm');
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) {
+            console.error('❌ Create button not found!');
+            return;
+        }
+
+        async function generateYouTubeScript(data, onSuccess, onError, onProgress = null) {
+            const { topic, duration, style, audience, keypoints } = data;
+
+            let prompt = `Create an engaging YouTube video script for: "${topic}".`;
+
+            if (duration) {
+                prompt += ` Video duration: ${duration}.`;
+            }
+
+            if (style) {
+                prompt += ` Video style: ${style}.`;
+            }
+
+            if (audience) {
+                prompt += ` Target audience: ${audience}.`;
+            }
+
+            if (keypoints) {
+                prompt += ` Key points to cover: ${keypoints}.`;
+            }
+
+            prompt += `\n\nPlease create a comprehensive script that includes:
+
+1. **HOOK (0-15 seconds)**
+   - Attention-grabbing opening
+   - Clear value proposition
+   - Teaser of what's coming
+
+2. **INTRODUCTION (15-30 seconds)**
+   - Welcome and channel introduction
+   - Brief topic overview
+   - Subscribe reminder
+
+3. **MAIN CONTENT**
+   - Well-structured sections
+   - Smooth transitions
+   - Engagement cues (questions, polls)
+   - Visual cues for editing
+
+4. **CONCLUSION**
+   - Summary of key points
+   - Call-to-action
+   - End screen suggestions
+
+5. **ENGAGEMENT ELEMENTS**
+   - Strategic like/subscribe reminders
+   - Comment prompts
+   - Retention hooks
+
+Format with timing cues, speaking notes, and editing suggestions. Make it natural and conversational while maintaining energy throughout.`;
+
+            if (window.APICall && window.APICall.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded. Please check the apicall.js file.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            console.log('🔘 Button clicked - starting process');
+            resultTextarea.value = '';
+
+            if (!window.APICall) {
+                console.error('❌ APICall module not found');
+                resultTextarea.value = '❌ Error: API Call module not loaded.';
+                return;
+            }
+
+            if (!window.APICall.isAPIKeyConfigured()) {
+                console.warn('⚠️ API key not configured - using demo mode');
+                resultTextarea.value = '🎉 DEMO MODE: Sample YouTube Script:\n\n**HOOK (0-15 seconds)**\n"What if I told you that in the next 5 minutes, you\'ll learn [specific benefit]? Stay tuned because this could change everything!"\n\n**INTRODUCTION (15-30 seconds)**\n"Hey everyone! Welcome back to [Channel Name]. I\'m [Your Name], and today we\'re diving deep into [topic]. If you\'re new here, we create content about [niche] every [frequency], so make sure to hit that subscribe button!"\n\n**MAIN CONTENT**\n\n[Section 1: 30 seconds - 2 minutes]\n- Key point 1 explanation\n- Example or story\n- Visual cue: Show graphic/demo\n\n[Section 2: 2-4 minutes]\n- Key point 2 with details\n- Transition: "Now that we\'ve covered X, let\'s talk about Y..."\n\n**CONCLUSION**\n"To recap, we covered [summary]. Which tip are you going to try first? Let me know in the comments below! If this helped you, smash that like button, and don\'t forget to subscribe for more content like this. I\'ll see you in the next video!"\n\nTo get a custom script:\n1. Configure your OpenAI API key in apicall.js\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                topic: document.getElementById('topic').value.trim(),
+                duration: document.getElementById('duration').value,
+                style: document.getElementById('style').value,
+                audience: document.getElementById('audience').value.trim(),
+                keypoints: document.getElementById('keypoints').value.trim()
+            };
+
+            if (!data.topic) {
+                console.warn('⚠️ Topic is required');
+                resultTextarea.value = '❌ Error: Please enter a video topic or title.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Creating engaging YouTube script...';
+
+            try {
+                await generateYouTubeScript(
+                    data,
+                    function (generatedContent) {
+                        console.log('✅ API call successful');
+                        resultTextarea.value = generatedContent;
+                        setLoadingState(false);
+                        resultTextarea.focus();
+                    },
+                    function (errorMessage) {
+                        console.error('❌ API call failed:', errorMessage);
+                        resultTextarea.value = `❌ Error: ${errorMessage}`;
+                        setLoadingState(false);
+                    },
+                    function (progressMessage) {
+                        console.log('🔄 Progress:', progressMessage);
+                        btnText.textContent = progressMessage;
+                        resultTextarea.value = `🔄 ${progressMessage}`;
+                    }
+                );
+            } catch (error) {
+                console.error('💥 Unexpected error:', error);
+                resultTextarea.value = `❌ Unexpected Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim()) {
+                resultTextarea.value = '❌ No content to copy!';
+                return;
+            }
+
+            if (content.includes('❌ Error') || content.includes('🔄')) {
+                resultTextarea.value = '❌ Cannot copy error messages or loading states.';
+                return;
+            }
+
+            navigator.clipboard.writeText(content).then(function () {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('bg-green-800');
+
+                setTimeout(function () {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('bg-green-800');
+                }, 2000);
+            }).catch(function (err) {
+                resultTextarea.value = `❌ Failed to copy to clipboard: ${err.message}`;
+            });
+        });
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                createBtn.disabled = true;
+                createBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.remove('hover:bg-blue-700');
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                createBtn.disabled = false;
+                createBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.add('hover:bg-blue-700');
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                btnText.textContent = 'Generate Script';
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

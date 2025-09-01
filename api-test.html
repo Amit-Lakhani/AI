@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+</head>
+
+<body>
+    <h1>Testing API Calls</h1>
+    <button id="testBtn">Test New API</button>
+    <button id="testOldBtn">Test Old API (should still work)</button>
+    <div id="result"></div>
+
+    <script src="apicall.js"></script>
+    <script>
+        // Test new API
+        document.getElementById('testBtn').addEventListener('click', async function () {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing new API...';
+
+            try {
+                if (!window.APICall?.isAPIKeyConfigured()) {
+                    result.innerHTML = '✅ NEW API Test: Demo mode detected (API key not configured)';
+                    return;
+                }
+
+                await window.APICall.callOpenAI(
+                    'Test prompt for new API',
+                    function (response) {
+                        result.innerHTML = '✅ NEW API Test: Success - ' + response.substring(0, 100) + '...';
+                    },
+                    function (error) {
+                        result.innerHTML = '❌ NEW API Test: Error - ' + error;
+                    }
+                );
+            } catch (error) {
+                result.innerHTML = '❌ NEW API Test: Exception - ' + error.message;
+            }
+        });
+
+        // Test old API compatibility
+        document.getElementById('testOldBtn').addEventListener('click', async function () {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing old API compatibility...';
+
+            try {
+                const formData = new FormData();
+                formData.append('test', 'old API test');
+
+                const response = await window.APICall.callOpenAI('test-tool', formData);
+                result.innerHTML = '✅ OLD API Test: Success - ' + response.substring(0, 100) + '...';
+            } catch (error) {
+                result.innerHTML = '❌ OLD API Test: Error - ' + error.message;
+            }
+        });
+    </script>
+</body>
+
+</html>

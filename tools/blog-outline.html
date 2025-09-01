@@ -1,0 +1,309 @@
+<!-- Blog Outline Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Blog Outline Generator</h2>
+                <p class="text-xs text-gray-600">Generate structured and comprehensive blog outlines to streamline your
+                    content creation process.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="outlineForm">
+                <!-- Blog Title/Topic -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="title" id="title" placeholder="📝 Enter your blog title or main topic"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Target Keywords -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <input type="text" name="keywords" id="keywords"
+                            placeholder="🎯 Target keywords (comma-separated)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Content Type -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <select name="contentType" id="contentType"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select content type</option>
+                            <option value="howto">How-to Guide</option>
+                            <option value="listicle">Listicle</option>
+                            <option value="tutorial">Tutorial</option>
+                            <option value="review">Product/Service Review</option>
+                            <option value="comparison">Comparison Article</option>
+                            <option value="news">News/Industry Update</option>
+                            <option value="opinion">Opinion/Editorial</option>
+                            <option value="beginner">Beginner's Guide</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Target Length -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1">
+                        <select name="length" id="length"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select target length</option>
+                            <option value="short">Short (500-800 words)</option>
+                            <option value="medium">Medium (800-1500 words)</option>
+                            <option value="long">Long (1500-2500 words)</option>
+                            <option value="comprehensive">Comprehensive (2500+ words)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Requirements -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">5</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="requirements" id="requirements"
+                            class="w-full h-full min-h-[100px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💡 Any specific points to cover or requirements (optional)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Outline Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Outline</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Outline</h2>
+                <p class="text-xs text-gray-600">Your structured blog outline will appear here, ready to guide your
+                    writing.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="A comprehensive blog outline with headings, subheadings, and key points will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load API Call JavaScript -->
+<script>
+    if (!window.APICall) {
+        console.log('🔧 Loading APICall module...');
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        script.onload = function () {
+            console.log('✅ APICall module loaded successfully');
+        };
+        script.onerror = function () {
+            console.error('❌ Failed to load APICall module');
+        };
+        document.head.appendChild(script);
+    } else {
+        console.log('✅ APICall module already available');
+    }
+</script>
+
+<script>
+    console.log('🚀 Blog Outline Generator script starting...');
+
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            console.log('🟢 APICall ready, initializing...');
+            initializeTool();
+        } else {
+            console.log('⏳ Waiting for APICall module...');
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const form = document.getElementById('outlineForm');
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) {
+            console.error('❌ Create button not found!');
+            return;
+        }
+
+        async function generateBlogOutline(data, onSuccess, onError, onProgress = null) {
+            const { title, keywords, contentType, length, requirements } = data;
+
+            let prompt = `Create a comprehensive blog outline for: "${title}".`;
+
+            if (keywords) {
+                prompt += ` Target keywords: ${keywords}.`;
+            }
+
+            if (contentType) {
+                prompt += ` Content type: ${contentType}.`;
+            }
+
+            if (length) {
+                prompt += ` Target length: ${length}.`;
+            }
+
+            if (requirements) {
+                prompt += ` Additional requirements: ${requirements}.`;
+            }
+
+            prompt += `\n\nPlease create a detailed outline that includes:
+1. Introduction (hook, problem statement, preview)
+2. Main sections with H2 headings
+3. Subsections with H3 headings where appropriate
+4. Key points to cover in each section
+5. Conclusion (summary, call-to-action)
+6. Suggested word count for each section
+7. SEO optimization suggestions
+
+Format the outline clearly with proper heading hierarchy and bullet points.`;
+
+            if (window.APICall && window.APICall.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded. Please check the apicall.js file.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            console.log('🔘 Button clicked - starting process');
+            resultTextarea.value = '';
+
+            if (!window.APICall) {
+                console.error('❌ APICall module not found');
+                resultTextarea.value = '❌ Error: API Call module not loaded.';
+                return;
+            }
+
+            if (!window.APICall.isAPIKeyConfigured()) {
+                console.warn('⚠️ API key not configured - using demo mode');
+                resultTextarea.value = '🎉 DEMO MODE: Sample Blog Outline:\n\n# [Your Blog Title]\n\n## I. Introduction (150-200 words)\n- Hook: Engaging opening statement\n- Problem statement\n- Preview of what readers will learn\n\n## II. Background/Context (200-300 words)\n- Define key terms\n- Provide necessary background\n\n## III. Main Point 1 (300-400 words)\n- Detailed explanation\n- Examples and evidence\n- Actionable tips\n\n## IV. Main Point 2 (300-400 words)\n- Supporting arguments\n- Case studies or data\n- Best practices\n\n## V. Main Point 3 (300-400 words)\n- Advanced strategies\n- Common mistakes to avoid\n- Expert insights\n\n## VI. Conclusion (150-200 words)\n- Summary of key points\n- Call-to-action\n- Next steps for readers\n\nTo get a custom outline:\n1. Configure your OpenAI API key in apicall.js\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                title: document.getElementById('title').value.trim(),
+                keywords: document.getElementById('keywords').value.trim(),
+                contentType: document.getElementById('contentType').value,
+                length: document.getElementById('length').value,
+                requirements: document.getElementById('requirements').value.trim()
+            };
+
+            if (!data.title) {
+                console.warn('⚠️ Title is required');
+                resultTextarea.value = '❌ Error: Please enter a blog title or topic.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Creating structured blog outline...';
+
+            try {
+                await generateBlogOutline(
+                    data,
+                    function (generatedContent) {
+                        console.log('✅ API call successful');
+                        resultTextarea.value = generatedContent;
+                        setLoadingState(false);
+                        resultTextarea.focus();
+                    },
+                    function (errorMessage) {
+                        console.error('❌ API call failed:', errorMessage);
+                        resultTextarea.value = `❌ Error: ${errorMessage}`;
+                        setLoadingState(false);
+                    },
+                    function (progressMessage) {
+                        console.log('🔄 Progress:', progressMessage);
+                        btnText.textContent = progressMessage;
+                        resultTextarea.value = `🔄 ${progressMessage}`;
+                    }
+                );
+            } catch (error) {
+                console.error('💥 Unexpected error:', error);
+                resultTextarea.value = `❌ Unexpected Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim()) {
+                resultTextarea.value = '❌ No content to copy!';
+                return;
+            }
+
+            if (content.includes('❌ Error') || content.includes('🔄')) {
+                resultTextarea.value = '❌ Cannot copy error messages or loading states.';
+                return;
+            }
+
+            navigator.clipboard.writeText(content).then(function () {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('bg-green-800');
+
+                setTimeout(function () {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('bg-green-800');
+                }, 2000);
+            }).catch(function (err) {
+                resultTextarea.value = `❌ Failed to copy to clipboard: ${err.message}`;
+            });
+        });
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                createBtn.disabled = true;
+                createBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.remove('hover:bg-blue-700');
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                createBtn.disabled = false;
+                createBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.add('hover:bg-blue-700');
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                btnText.textContent = 'Generate Outline';
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

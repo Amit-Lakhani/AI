@@ -1,0 +1,332 @@
+<!-- Title & Thumbnail Ideas Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Title & Thumbnail Ideas</h2>
+                <p class="text-xs text-gray-600">Generate catchy video titles and creative thumbnail concepts that
+                    maximize clicks and views.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="thumbnailForm">
+                <!-- Video Topic -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="topic" id="topic"
+                            placeholder="🎬 Enter your video topic or main subject"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Video Category -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <select name="category" id="category"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select video category</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="tech">Technology</option>
+                            <option value="lifestyle">Lifestyle</option>
+                            <option value="education">Education</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="music">Music</option>
+                            <option value="cooking">Cooking</option>
+                            <option value="fitness">Fitness</option>
+                            <option value="travel">Travel</option>
+                            <option value="diy">DIY/Crafts</option>
+                            <option value="business">Business</option>
+                            <option value="news">News</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Target Emotion -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <select name="emotion" id="emotion"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select target emotion</option>
+                            <option value="curiosity">Curiosity (Mystery, Intrigue)</option>
+                            <option value="excitement">Excitement (High Energy)</option>
+                            <option value="shock">Shock/Surprise</option>
+                            <option value="urgency">Urgency (FOMO)</option>
+                            <option value="humor">Humor/Fun</option>
+                            <option value="inspiration">Inspiration/Motivation</option>
+                            <option value="controversy">Controversy/Debate</option>
+                            <option value="educational">Educational/Informative</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Key Elements -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1">
+                        <input type="text" name="elements" id="elements"
+                            placeholder="🎨 Key visual elements (person, objects, colors, etc.)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Additional Context -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">5</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="context" id="context"
+                            class="w-full h-full min-h-[100px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="💡 Additional context, target audience, or specific requirements (optional)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Ideas Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Ideas</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Ideas</h2>
+                <p class="text-xs text-gray-600">Creative title and thumbnail combinations designed to maximize
+                    click-through rates.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="Creative title and thumbnail concept combinations will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load API Call JavaScript -->
+<script>
+    if (!window.APICall) {
+        console.log('🔧 Loading APICall module...');
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        script.onload = function () {
+            console.log('✅ APICall module loaded successfully');
+        };
+        script.onerror = function () {
+            console.error('❌ Failed to load APICall module');
+        };
+        document.head.appendChild(script);
+    } else {
+        console.log('✅ APICall module already available');
+    }
+</script>
+
+<script>
+    console.log('🚀 Title & Thumbnail Ideas script starting...');
+
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            console.log('🟢 APICall ready, initializing...');
+            initializeTool();
+        } else {
+            console.log('⏳ Waiting for APICall module...');
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const form = document.getElementById('thumbnailForm');
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) {
+            console.error('❌ Create button not found!');
+            return;
+        }
+
+        async function generateTitleThumbnailIdeas(data, onSuccess, onError, onProgress = null) {
+            const { topic, category, emotion, elements, context } = data;
+
+            let prompt = `Generate creative YouTube title and thumbnail ideas for: "${topic}".`;
+
+            if (category) {
+                prompt += ` Category: ${category}.`;
+            }
+
+            if (emotion) {
+                prompt += ` Target emotion: ${emotion}.`;
+            }
+
+            if (elements) {
+                prompt += ` Visual elements to include: ${elements}.`;
+            }
+
+            if (context) {
+                prompt += ` Additional context: ${context}.`;
+            }
+
+            prompt += `\n\nPlease provide 8-10 title and thumbnail combinations that include:
+
+**For Titles:**
+- Click-worthy hooks and power words
+- Optimal length (60-70 characters)
+- Numbers, questions, or lists when appropriate
+- Emotional triggers and curiosity gaps
+- SEO-friendly keywords
+
+**For Thumbnails:**
+- Detailed visual description
+- Color schemes that pop
+- Text overlay suggestions
+- Facial expressions or poses
+- Background elements and composition
+- A/B testing variations
+
+Format each idea as:
+**Option [Number]:**
+📝 Title: [The actual title]
+🎨 Thumbnail: [Detailed visual description]
+💡 Why it works: [Brief explanation]
+
+Focus on maximizing CTR (click-through rate) while staying true to the content.`;
+
+            if (window.APICall && window.APICall.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded. Please check the apicall.js file.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            console.log('🔘 Button clicked - starting process');
+            resultTextarea.value = '';
+
+            if (!window.APICall) {
+                console.error('❌ APICall module not found');
+                resultTextarea.value = '❌ Error: API Call module not loaded.';
+                return;
+            }
+
+            if (!window.APICall.isAPIKeyConfigured()) {
+                console.warn('⚠️ API key not configured - using demo mode');
+                resultTextarea.value = '🎉 DEMO MODE: Sample Title & Thumbnail Ideas:\n\n**Option 1:**\n📝 Title: "This CRAZY Trick Will Change Your Life (99% Don\'t Know!)" \n🎨 Thumbnail: Split-screen showing "before/after" with shocked facial expression, bright yellow background, large red arrow pointing to the result, bold white text overlay\n💡 Why it works: Creates curiosity gap + social proof + emotional trigger\n\n**Option 2:**\n📝 Title: "I Tried [Topic] for 30 Days - Here\'s What Happened"\n🎨 Thumbnail: Progress timeline graphic, your face showing surprise/excitement, contrasting colors (blue/orange), calendar icon, question mark overlay\n💡 Why it works: Personal story + time-based challenge + suspense\n\n**Option 3:**\n📝 Title: "5 [Topic] Mistakes That Are RUINING Your Results"\n🎨 Thumbnail: Red X marks over common items, frustrated expression, warning colors (red/yellow), "STOP" text overlay, clean white background\n💡 Why it works: Problem-solving + specific number + fear of missing out\n\nTo get custom ideas:\n1. Configure your OpenAI API key in apicall.js\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                topic: document.getElementById('topic').value.trim(),
+                category: document.getElementById('category').value,
+                emotion: document.getElementById('emotion').value,
+                elements: document.getElementById('elements').value.trim(),
+                context: document.getElementById('context').value.trim()
+            };
+
+            if (!data.topic) {
+                console.warn('⚠️ Topic is required');
+                resultTextarea.value = '❌ Error: Please enter a video topic or subject.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Creating viral title and thumbnail ideas...';
+
+            try {
+                await generateTitleThumbnailIdeas(
+                    data,
+                    function (generatedContent) {
+                        console.log('✅ API call successful');
+                        resultTextarea.value = generatedContent;
+                        setLoadingState(false);
+                        resultTextarea.focus();
+                    },
+                    function (errorMessage) {
+                        console.error('❌ API call failed:', errorMessage);
+                        resultTextarea.value = `❌ Error: ${errorMessage}`;
+                        setLoadingState(false);
+                    },
+                    function (progressMessage) {
+                        console.log('🔄 Progress:', progressMessage);
+                        btnText.textContent = progressMessage;
+                        resultTextarea.value = `🔄 ${progressMessage}`;
+                    }
+                );
+            } catch (error) {
+                console.error('💥 Unexpected error:', error);
+                resultTextarea.value = `❌ Unexpected Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim()) {
+                resultTextarea.value = '❌ No content to copy!';
+                return;
+            }
+
+            if (content.includes('❌ Error') || content.includes('🔄')) {
+                resultTextarea.value = '❌ Cannot copy error messages or loading states.';
+                return;
+            }
+
+            navigator.clipboard.writeText(content).then(function () {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('bg-green-800');
+
+                setTimeout(function () {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('bg-green-800');
+                }, 2000);
+            }).catch(function (err) {
+                resultTextarea.value = `❌ Failed to copy to clipboard: ${err.message}`;
+            });
+        });
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                createBtn.disabled = true;
+                createBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.remove('hover:bg-blue-700');
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                createBtn.disabled = false;
+                createBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.add('hover:bg-blue-700');
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                btnText.textContent = 'Generate Ideas';
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>

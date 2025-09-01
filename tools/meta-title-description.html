@@ -1,0 +1,336 @@
+<!-- Meta Title and Description Tool -->
+<div class="h-full flex overflow-hidden">
+    <div class="flex flex-1 gap-3 p-3">
+        <!-- Left Side - Input -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Meta Title & Description Generator</h2>
+                <p class="text-xs text-gray-600">Generate SEO-optimized meta titles and descriptions that improve search
+                    rankings and click-through rates.</p>
+            </div>
+
+            <form class="space-y-3 flex-1 flex flex-col" id="metaForm">
+                <!-- Page Topic/Title -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">1</span>
+                    <div class="flex-1">
+                        <input type="text" name="pageTitle" id="pageTitle"
+                            placeholder="📄 Enter your page title or main topic"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Primary Keyword -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">2</span>
+                    <div class="flex-1">
+                        <input type="text" name="primaryKeyword" id="primaryKeyword"
+                            placeholder="🎯 Primary keyword to target"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Secondary Keywords -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">3</span>
+                    <div class="flex-1">
+                        <input type="text" name="secondaryKeywords" id="secondaryKeywords"
+                            placeholder="🔍 Secondary keywords (comma-separated)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Page Type -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">4</span>
+                    <div class="flex-1">
+                        <select name="pageType" id="pageType"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                            <option value="">Select page type</option>
+                            <option value="homepage">Homepage</option>
+                            <option value="product">Product Page</option>
+                            <option value="service">Service Page</option>
+                            <option value="blog">Blog Post</option>
+                            <option value="category">Category Page</option>
+                            <option value="about">About Page</option>
+                            <option value="contact">Contact Page</option>
+                            <option value="landing">Landing Page</option>
+                            <option value="ecommerce">E-commerce Product</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Business/Brand Info -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2 font-medium">5</span>
+                    <div class="flex-1">
+                        <input type="text" name="brand" id="brand" placeholder="🏢 Brand/Business name (optional)"
+                            class="w-full p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Page Content Summary -->
+                <div class="flex items-start flex-1">
+                    <span class="text-sm mr-2 font-medium">6</span>
+                    <div class="flex-1 h-full">
+                        <textarea name="contentSummary" id="contentSummary"
+                            class="w-full h-full min-h-[100px] p-2 text-sm border border-gray-300 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none"
+                            placeholder="📝 Brief summary of page content and unique value proposition"></textarea>
+                    </div>
+                </div>
+
+                <!-- Generate Meta Tags Button -->
+                <button type="button" id="createContentBtn"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    <span id="btnText">Generate Meta Tags</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 714 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Side - Output -->
+        <div class="w-1/2 bg-white rounded-lg shadow-lg p-3 flex flex-col">
+            <div class="mb-3">
+                <h2 class="text-xl font-bold text-gray-900 mb-1">Generated Meta Tags</h2>
+                <p class="text-xs text-gray-600">SEO-optimized meta titles and descriptions with character counts and
+                    best practices.</p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <div class="flex-1 mb-2">
+                    <textarea id="result-content"
+                        class="w-full h-full min-h-[200px] p-3 text-sm border border-gray-200 rounded-md focus:border-blue-500 focus:ring-1 focus:ring-blue-200 focus:outline-none transition-all duration-200 resize-none bg-gray-50 focus:bg-white"
+                        placeholder="SEO-optimized meta titles and descriptions with variations will appear here..."></textarea>
+                </div>
+                <button type="button" id="copyBtn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3 text-sm rounded-md transition-colors duration-200">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load API Call JavaScript -->
+<script>
+    if (!window.APICall) {
+        console.log('🔧 Loading APICall module...');
+        const script = document.createElement('script');
+        script.src = '../apicall.js';
+        script.onload = function () {
+            console.log('✅ APICall module loaded successfully');
+        };
+        script.onerror = function () {
+            console.error('❌ Failed to load APICall module');
+        };
+        document.head.appendChild(script);
+    } else {
+        console.log('✅ APICall module already available');
+    }
+</script>
+
+<script>
+    console.log('🚀 Meta Title & Description Generator script starting...');
+
+    function initializeWhenReady() {
+        if (typeof window.APICall !== 'undefined') {
+            console.log('🟢 APICall ready, initializing...');
+            initializeTool();
+        } else {
+            console.log('⏳ Waiting for APICall module...');
+            setTimeout(initializeWhenReady, 500);
+        }
+    }
+
+    function initializeTool() {
+        const form = document.getElementById('metaForm');
+        const createBtn = document.getElementById('createContentBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const resultTextarea = document.getElementById('result-content');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (!createBtn) {
+            console.error('❌ Create button not found!');
+            return;
+        }
+
+        async function generateMetaTags(data, onSuccess, onError, onProgress = null) {
+            const { pageTitle, primaryKeyword, secondaryKeywords, pageType, brand, contentSummary } = data;
+
+            let prompt = `Generate SEO-optimized meta titles and descriptions for: "${pageTitle}".`;
+
+            if (primaryKeyword) {
+                prompt += ` Primary keyword: "${primaryKeyword}".`;
+            }
+
+            if (secondaryKeywords) {
+                prompt += ` Secondary keywords: ${secondaryKeywords}.`;
+            }
+
+            if (pageType) {
+                prompt += ` Page type: ${pageType}.`;
+            }
+
+            if (brand) {
+                prompt += ` Brand/Business: ${brand}.`;
+            }
+
+            if (contentSummary) {
+                prompt += ` Content summary: ${contentSummary}.`;
+            }
+
+            prompt += `\n\nPlease generate 3-5 variations of meta titles and descriptions following these SEO best practices:
+
+**Meta Title Requirements:**
+- 50-60 characters (include character count)
+- Include primary keyword near the beginning
+- Compelling and click-worthy
+- Brand name at the end (if provided)
+- Avoid keyword stuffing
+
+**Meta Description Requirements:**
+- 150-160 characters (include character count)
+- Include primary and relevant secondary keywords naturally
+- Clear value proposition
+- Call-to-action when appropriate
+- Compelling and descriptive
+
+**Format for each variation:**
+**Option [Number]:**
+📱 Meta Title: [Title here] (XX characters)
+📝 Meta Description: [Description here] (XXX characters)
+✅ Why it works: [Brief explanation]
+
+Also include:
+- HTML format for easy copying
+- Tips for implementation
+- Alternative variations for A/B testing`;
+
+            if (window.APICall && window.APICall.callOpenAI) {
+                await window.APICall.callOpenAI(prompt, onSuccess, onError, onProgress);
+            } else {
+                onError('API Call module not loaded. Please check the apicall.js file.');
+            }
+        }
+
+        createBtn.addEventListener('click', async function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            console.log('🔘 Button clicked - starting process');
+            resultTextarea.value = '';
+
+            if (!window.APICall) {
+                console.error('❌ APICall module not found');
+                resultTextarea.value = '❌ Error: API Call module not loaded.';
+                return;
+            }
+
+            if (!window.APICall.isAPIKeyConfigured()) {
+                console.warn('⚠️ API key not configured - using demo mode');
+                resultTextarea.value = '🎉 DEMO MODE: Sample Meta Tags:\n\n**Option 1:**\n📱 Meta Title: Best [Keyword] Guide 2025 | [Brand] (52 characters)\n📝 Meta Description: Discover the ultimate [keyword] strategies that actually work. Get expert tips, proven methods, and actionable insights to achieve better results today. (156 characters)\n✅ Why it works: Clear value proposition + year for freshness + action words\n\n**Option 2:**\n📱 Meta Title: [Keyword]: Complete Guide & Tips | [Brand] (48 characters)\n📝 Meta Description: Learn everything about [keyword] with our comprehensive guide. Step-by-step instructions, expert advice, and real examples included. Start now! (152 characters)\n✅ Why it works: Educational focus + comprehensive promise + CTA\n\n**HTML Format:**\n<title>Best [Keyword] Guide 2025 | [Brand]</title>\n<meta name="description" content="Discover the ultimate [keyword] strategies that actually work. Get expert tips, proven methods, and actionable insights to achieve better results today.">\n\nTo get custom meta tags:\n1. Configure your OpenAI API key in apicall.js\n2. Try again!';
+                setLoadingState(false);
+                return;
+            }
+
+            const data = {
+                pageTitle: document.getElementById('pageTitle').value.trim(),
+                primaryKeyword: document.getElementById('primaryKeyword').value.trim(),
+                secondaryKeywords: document.getElementById('secondaryKeywords').value.trim(),
+                pageType: document.getElementById('pageType').value,
+                brand: document.getElementById('brand').value.trim(),
+                contentSummary: document.getElementById('contentSummary').value.trim()
+            };
+
+            if (!data.pageTitle) {
+                console.warn('⚠️ Page title is required');
+                resultTextarea.value = '❌ Error: Please enter a page title or main topic.';
+                return;
+            }
+
+            setLoadingState(true);
+            resultTextarea.value = '🔄 Generating SEO-optimized meta tags...';
+
+            try {
+                await generateMetaTags(
+                    data,
+                    function (generatedContent) {
+                        console.log('✅ API call successful');
+                        resultTextarea.value = generatedContent;
+                        setLoadingState(false);
+                        resultTextarea.focus();
+                    },
+                    function (errorMessage) {
+                        console.error('❌ API call failed:', errorMessage);
+                        resultTextarea.value = `❌ Error: ${errorMessage}`;
+                        setLoadingState(false);
+                    },
+                    function (progressMessage) {
+                        console.log('🔄 Progress:', progressMessage);
+                        btnText.textContent = progressMessage;
+                        resultTextarea.value = `🔄 ${progressMessage}`;
+                    }
+                );
+            } catch (error) {
+                console.error('💥 Unexpected error:', error);
+                resultTextarea.value = `❌ Unexpected Error: ${error.message}`;
+                setLoadingState(false);
+            }
+        });
+
+        copyBtn.addEventListener('click', function () {
+            const content = resultTextarea.value;
+            if (!content.trim()) {
+                resultTextarea.value = '❌ No content to copy!';
+                return;
+            }
+
+            if (content.includes('❌ Error') || content.includes('🔄')) {
+                resultTextarea.value = '❌ Cannot copy error messages or loading states.';
+                return;
+            }
+
+            navigator.clipboard.writeText(content).then(function () {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('bg-green-800');
+
+                setTimeout(function () {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('bg-green-800');
+                }, 2000);
+            }).catch(function (err) {
+                resultTextarea.value = `❌ Failed to copy to clipboard: ${err.message}`;
+            });
+        });
+
+        function setLoadingState(isLoading) {
+            if (isLoading) {
+                createBtn.disabled = true;
+                createBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.remove('hover:bg-blue-700');
+                btnText.classList.add('hidden');
+                btnLoader.classList.remove('hidden');
+            } else {
+                createBtn.disabled = false;
+                createBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                createBtn.classList.add('hover:bg-blue-700');
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                btnText.textContent = 'Generate Meta Tags';
+            }
+        }
+    }
+
+    initializeWhenReady();
+</script>
